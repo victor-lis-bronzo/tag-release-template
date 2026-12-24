@@ -10,5 +10,8 @@ permissions:
 
 jobs:
   backup:
+    # Sem SSH_TARGET não há servidor: o backup agendado é pulado em vez de
+    # falhar. O disparo manual roda sempre, para a falta de configuração aparecer.
+    if: ${{ github.event_name != 'schedule' || vars.SSH_TARGET != '' }}
     uses: ./.github/workflows/_backup.yml
     secrets: inherit
